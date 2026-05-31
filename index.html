@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F&B System - Hệ thống quản lý nhà hàng</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="auth-container" class="auth-wrapper hidden">
+        <div id="login-card" class="auth-card">
+            <div class="auth-logo">F&B</div>
+            <h2>F&B System</h2>
+            <p class="auth-subtitle">Hệ thống quản lý nhà hàng</p>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active">Admin</button>
+                <button class="auth-tab">Nhân viên</button>
+            </div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Tên đăng nhập</label>
+                    <div class="input-icon">
+                        <i class="fa-regular fa-user"></i>
+                        <input type="text" placeholder="admin" value="admin" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <div class="input-icon">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="********" value="12345678" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Đăng nhập <i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+
+            <div class="divider"><span>Hoặc</span></div>
+            <button class="btn btn-google btn-block"><img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/web-24dp/copy_of_24dp.png" alt="Google"> Đăng nhập bằng Google</button>
+            <p class="auth-footer">Chưa có tài khoản? <a href="#" id="go-to-register">Đăng ký ngay</a></p>
+        </div>
+
+        <div id="register-card" class="auth-card hidden">
+            <div class="auth-badge-dark">F&B System</div>
+            <p class="auth-subtitle text-center">Hệ thống quản lý nhà hàng</p>
+            <h3 class="register-title">Đăng ký tài khoản</h3>
+
+            <form id="register-form">
+                <div class="form-group">
+                    <label>Tên đăng nhập</label>
+                    <input type="text" placeholder="Nhập tên đăng nhập" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="example@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Số điện thoại</label>
+                    <input type="text" placeholder="0123456789" required>
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <input type="password" placeholder="********" required>
+                </div>
+                <div class="form-group">
+                    <label>Xác nhận mật khẩu</label>
+                    <input type="password" placeholder="********" required>
+                </div>
+                <button type="submit" class="btn btn-blue btn-block">Đăng ký</button>
+            </form>
+
+            <div class="divider"><span>Hoặc</span></div>
+            <button class="btn btn-google btn-block"><img src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/web-24dp/copy_of_24dp.png" alt="Google"> Đăng ký bằng Google</button>
+            <p class="auth-footer">Đã có tài khoản? <a href="#" id="go-to-login">Đăng nhập</a></p>
+        </div>
+    </div>
+
+    <div id="main-app" class="app-container">
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-box">F&B</div>
+                <div>
+                    <h3>F&B System</h3>
+                    <small>Restaurant Manager</small>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-tab="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                <a href="#" class="nav-item" data-tab="quan-ly-ban"><i class="fa-solid fa-table-cells"></i> Quản lý bàn</a>
+                <a href="#" class="nav-item" data-tab="quan-ly-thuc-don"><i class="fa-solid fa-utensils"></i> Quản lý thực đơn</a>
+                <a href="#" class="nav-item" data-tab="goi-mon"><i class="fa-solid fa-cart-shopping"></i> Gọi món</a>
+                <a href="#" class="nav-item" data-tab="thanh-toan"><i class="fa-solid fa-credit-card"></i> Thanh toán</a>
+                <a href="#" class="nav-item" data-tab="kho-nguyen-lieu"><i class="fa-solid fa-boxes-stacked"></i> Kho nguyên liệu</a>
+                <a href="#" class="nav-item" data-tab="bao-cao"><i class="fa-solid fa-chart-line"></i> Báo cáo - Thống kê</a>
+                <a href="#" class="nav-item" data-tab="nhan-vien"><i class="fa-solid fa-users"></i> Nhân viên</a>
+                <a href="#" class="nav-item" data-tab="ca-lam"><i class="fa-solid fa-clock"></i> Ca làm</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar">AN</div>
+                    <div>
+                        <h4>Nguyễn Văn An</h4>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+                <button class="logout-btn" id="btn-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Đăng xuất</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <section id="tab-dashboard" class="tab-content active">
+                <div class="content-header">
+                    <h1>Dashboard</h1>
+                    <p>Tổng quan hệ thống nhà hàng</p>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="card-icon icon-orange"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="card-info">
+                            <small>Doanh thu hôm nay</small>
+                            <h2>4.2tr</h2>
+                            <span class="trend up"><i class="fa-solid fa-arrow-up"></i> +12% từ hôm qua</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="card-icon icon-blue"><i class="fa-solid fa-cart-shopping"></i></div>
+                        <div class="card-info">
+                            <small>Đơn hàng</small>
+                            <h2>38</h2>
+                            <span class="trend up"><i class="fa-solid fa-arrow-up"></i> +5 so với hôm qua</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="card-icon icon-pink"><i class="fa-solid fa-calendar-days"></i></div>
+                        <div class="card-info">
+                            <small>Bàn đang dùng</small>
+                            <h2>7/12</h2>
+                            <span class="trend neutral">5 bàn trống</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="card-icon icon-green"><i class="fa-solid fa-user-group"></i></div>
+                        <div class="card-info">
+                            <small>Nhân viên ca này</small>
+                            <h2>4</h2>
+                            <span class="trend static">Ca sáng</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-charts-grid">
+                    <div class="chart-box">
+                        <h3><i class="fa-solid fa-chart-column"></i> Doanh thu 7 ngày qua</h3>
+                        <div class="bar-chart-mock">
+                            <div class="bar" style="height: 30%" data-label="T2"></div>
+                            <div class="bar" style="height: 45%" data-label="T3"></div>
+                            <div class="bar" style="height: 40%" data-label="T4"></div>
+                            <div class="bar" style="height: 65%" data-label="T5"></div>
+                            <div class="bar" style="height: 55%" data-label="T6"></div>
+                            <div class="bar" style="height: 85%" data-label="T7"></div>
+                            <div class="bar" style="height: 95%" data-label="CN"></div>
+                        </div>
+                    </div>
+                    <div class="table-box">
+                        <h3><i class="fa-solid fa-basket-shopping"></i> Đơn hàng gần đây</h3>
+                        <table class="custom-table">
+                            <thead>
+                                <tr><th>Bàn</th><th>Tổng tiền</th><th>Trạng thái</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Bàn 01</td><td>320.000đ</td><td><span class="badge badge-success">Đã TT</span></td></tr>
+                                <tr><td>Bàn 03</td><td>185.000đ</td><td><span class="badge badge-orange">Đang PV</span></td></tr>
+                                <tr><td>Bàn 05</td><td>540.000đ</td><td><span class="badge badge-orange">Đang PV</span></td></tr>
+                                <tr><td>Bàn 07</td><td>90.000đ</td><td><span class="badge badge-danger">Chờ TT</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-quan-ly-ban" class="tab-content">
+                <div class="content-header">
+                    <h1>Quản lý bàn & đặt bàn</h1>
+                    <p>Theo dõi và quản lý trạng thái bàn</p>
+                </div>
+                <div class="status-indicators">
+                    <span class="ind"><span class="dot dot-green"></span> Trống</span>
+                    <span class="ind"><span class="dot dot-orange"></span> Đang phục vụ</span>
+                    <span class="ind"><span class="dot dot-pink"></span> Chờ thanh toán</span>
+                </div>
+                <div class="tables-grid">
+                    <div class="table-item item-orange"><h4>Bàn 01</h4><p>Đang phục vụ</p><small>4 chỗ ngồi</small></div>
+                    <div class="table-item item-green"><h4>Bàn 02</h4><p>Trống</p><small>6 chỗ ngồi</small></div>
+                    <div class="table-item item-orange"><h4>Bàn 03</h4><p>Đang phục vụ</p><small>2 chỗ ngồi</small></div>
+                    <div class="table-item item-pink"><h4>Bàn 04</h4><p>Chờ thanh toán</p><small>4 chỗ ngồi</small></div>
+                    <div class="table-item item-green"><h4>Bàn 05</h4><p>Trống</p><small>4 chỗ ngồi</small></div>
+                    <div class="table-item item-orange"><h4>Bàn 06</h4><p>Đang phục vụ</p><small>6 chỗ ngồi</small></div>
+                    <div class="table-item item-green"><h4>Bàn 07</h4><p>Trống</p><small>2 chỗ ngồi</small></div>
+                    <div class="table-item item-orange"><h4>Bàn 08</h4><p>Đang phục vụ</p><small>4 chỗ ngồi</small></div>
+                </div>
+            </section>
+
+            <section id="tab-quan-ly-thuc-don" class="tab-content">
+                <div class="content-header flex-header">
+                    <div>
+                        <h1>Quản lý thực đơn</h1>
+                        <p>Danh sách món ăn trong menu</p>
+                    </div>
+                    <button class="btn btn-purple"><i class="fa-solid fa-plus"></i> Thêm món mới</button>
+                </div>
+                <div class="search-bar-container">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" placeholder="Tìm kiếm món ăn...">
+                </div>
+                <table class="custom-table bg-white">
+                    <thead>
+                        <tr><th>Tên món</th><th>Danh mục</th><th>Giá</th><th>Trạng thái</th><th>Thao tác</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><b>Phở bò</b></td><td>Món chính</td><td>65.000đ</td><td><span class="badge badge-success">Còn hàng</span></td><td><i class="fa-regular fa-pen-to-square action-edit"></i> <i class="fa-regular fa-trash-can action-delete"></i></td></tr>
+                        <tr><td><b>Cơm sườn</b></td><td>Món chính</td><td>55.000đ</td><td><span class="badge badge-success">Còn hàng</span></td><td><i class="fa-regular fa-pen-to-square action-edit"></i> <i class="fa-regular fa-trash-can action-delete"></i></td></tr>
+                        <tr><td><b>Gỏi cuốn</b></td><td>Khai vị</td><td>45.000đ</td><td><span class="badge badge-success">Còn hàng</span></td><td><i class="fa-regular fa-pen-to-square action-edit"></i> <i class="fa-regular fa-trash-can action-delete"></i></td></tr>
+                        <tr><td><b>Trà đào</b></td><td>Đồ uống</td><td>30.000đ</td><td><span class="badge badge-disabled">Hết hàng</span></td><td><i class="fa-regular fa-pen-to-square action-edit"></i> <i class="fa-regular fa-trash-can action-delete"></i></td></tr>
+                        <tr><td><b>Cà phê sữa</b></td><td>Đồ uống</td><td>25.000đ</td><td><span class="badge badge-success">Còn hàng</span></td><td><i class="fa-regular fa-pen-to-square action-edit"></i> <i class="fa-regular fa-trash-can action-delete"></i></td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="tab-goi-mon" class="tab-content">
+                <div class="content-header">
+                    <h1>Gọi món & xử lý đơn</h1>
+                    <p>Quản lý đơn hàng - Bàn 02</p>
+                </div>
+                <div class="pos-layout">
+                    <div class="pos-menu-side">
+                        <div class="search-bar-container">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" placeholder="Tìm món ăn...">
+                        </div>
+                        <div class="filter-tabs">
+                            <button class="filter-btn active">Tất cả</button>
+                            <button class="filter-btn">Món chính</button>
+                            <button class="filter-btn">Khai vị</button>
+                            <button class="filter-btn">Đồ uống</button>
+                            <button class="filter-btn">Tráng miệng</button>
+                        </div>
+                        <div class="menu-items-grid">
+                            <div class="menu-card"><div class="dish-img img-pho"></div><div class="p-10"><h4>Phở bò</h4><small>Món chính</small><p class="price">65.000đ</p></div></div>
+                            <div class="menu-card"><div class="dish-img img-com"></div><div class="p-10"><h4>Cơm sườn</h4><small>Món chính</small><p class="price">55.000đ</p></div></div>
+                            <div class="menu-card"><div class="dish-img img-bun"></div><div class="p-10"><h4>Bún chả</h4><small>Món chính</small><p class="price">50.000đ</p></div></div>
+                            <div class="menu-card"><div class="dish-img img-goi"></div><div class="p-10"><h4>Gỏi cuốn</h4><small>Khai vị</small><p class="price">45.000đ</p></div></div>
+                            <div class="menu-card"><div class="dish-img img-nem"></div><div class="p-10"><h4>Nem rán</h4><small>Khai vị</small><p class="price">30.000đ</p></div></div>
+                            <div class="menu-card"><div class="dish-img img-tra"></div><div class="p-10"><h4>Trà đào</h4><small>Đồ uống</small><p class="price">30.000đ</p></div></div>
+                        </div>
+                    </div>
+                    <div class="pos-cart-side">
+                        <div class="cart-box-wrapper">
+                            <div class="cart-header"><i class="fa-solid fa-cart-shopping"></i> Đơn hàng #416402 <br><small>Bàn 02</small></div>
+                            <div class="cart-empty"><i class="fa-solid fa-cart-arrow-down"></i><p>Chưa có món nào</p></div>
+                            <div class="cart-footer">
+                                <div class="bill-line"><span>Tạm tính:</span><b>0đ</b></div>
+                                <div class="bill-line"><span>VAT (10%):</span><b>0đ</b></div>
+                                <div class="bill-line total"><span>Tổng cộng:</span><b class="text-purple">0đ</b></div>
+                                <button class="btn btn-disabled btn-block" disabled><i class="fa-solid fa-check"></i> Xác nhận đơn hàng</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-thanh-toan" class="tab-content">
+                <div class="content-header">
+                    <h1>Thanh toán</h1>
+                    <p>Xử lý thanh toán đơn hàng</p>
+                </div>
+                <div class="billing-container">
+                    <div class="bill-list-side">
+                        <h3>Đơn hàng chờ thanh toán</h3>
+                        <div class="bill-queue">
+                            <div class="queue-item active"><div><b>Bàn 01</b><br><small>3 món</small></div><span class="text-purple font-bold">320.000đ</span></div>
+                            <div class="queue-item"><div><b>Bàn 03</b><br><small>5 món</small></div><span>185.000đ</span></div>
+                            <div class="queue-item"><div><b>Bàn 05</b><br><small>4 món</small></div><span>540.000đ</span></div>
+                            <div class="queue-item"><div><b>Bàn 07</b><br><small>2 món</small></div><span>90.000đ</span></div>
+                        </div>
+                    </div>
+                    <div class="bill-detail-side">
+                        <div class="detail-card">
+                            <div class="detail-header"><i class="fa-solid fa-money-check-dollar"></i> Bàn 01 <br><small>Thời gian: 12:30</small></div>
+                            <div class="p-20">
+                                <div class="bill-line"><span>Tổng tiền hàng:</span><span>320.000đ</span></div>
+                                <div class="bill-line"><span>VAT (10%):</span><span>32.000đ</span></div>
+                                <div class="bill-line total-large"><span>Tổng thanh toán:</span><span class="text-purple">352.000đ</span></div>
+                                
+                                <h4 class="m-t-20">Phương thức thanh toán</h4>
+                                <div class="payment-methods-grid">
+                                    <div class="method-card active"><i class="fa-solid fa-wallet text-green"></i> Tiền mặt</div>
+                                    <div class="method-card"><i class="fa-solid fa-credit-card text-blue"></i> Thẻ ngân hàng</div>
+                                    <div class="method-card"><i class="fa-solid fa-mobile-screen-button text-pink"></i> MoMo</div>
+                                    <div class="method-card"><i class="fa-solid fa-money-bill-transfer text-purple"></i> Chuyển khoản</div>
+                                </div>
+
+                                <div class="form-group m-t-20">
+                                    <label>Tiền khách đưa</label>
+                                    <input type="text" placeholder="Nhập số tiền">
+                                </div>
+                                <div class="change-return-box">Tiền thừa: <span>0đ</span></div>
+                                <button class="btn btn-purple btn-block m-t-20"><i class="fa-solid fa-check"></i> Xác nhận thanh toán</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-kho-nguyen-lieu" class="tab-content">
+                <div class="content-header flex-header">
+                    <div>
+                        <h1>Quản lý kho nguyên liệu</h1>
+                        <p>Theo dõi và quản lý nguyên liệu</p>
+                    </div>
+                    <button class="btn btn-purple"><i class="fa-solid fa-plus"></i> Thêm nguyên liệu</button>
+                </div>
+                <div class="alert-box-warning">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <div>
+                        <b>Cảnh báo nguyên liệu sắp hết</b> <br>
+                        <small>2 nguyên liệu có số lượng thấp hơn mức tối thiểu: Rau cải, Dầu ăn</small>
+                    </div>
+                </div>
+                <div class="search-bar-container">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" placeholder="Tìm kiếm nguyên liệu...">
+                </div>
+                <table class="custom-table bg-white">
+                    <thead>
+                        <tr><th>Nguyên liệu</th><th>Đơn vị</th><th>Số lượng</th><th>Tối thiểu</th><th>Giá</th><th>Nhà cung cấp</th><th>Thao tác</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Thịt bò</td><td>kg</td><td><b>25</b></td><td>10</td><td>250.000đ</td><td>Công ty A</td><td><i class="fa-regular fa-pen-to-square action-edit"></i> <i class="fa-regular fa-trash-can action-delete"></i></td></tr>
+                        <tr class="row-warning"><td>Rau cải</td><td>kg</td><td class="text-orange"><b>8</b></td><td>15</td><td>20.000đ</td><td>Công ty B</td><td><i class="fa-regular fa-pen-to-square action-edit"></i> <i class="fa-regular fa-trash-can action-delete"></i></td></tr>
+                        <tr><td>Gạo</td><td>kg</td><td><b>150</b></td><td>50</td><td>18.000đ</td><td>Công ty C</td><td><i class="fa-regular fa-pen-to-square action-edit"></i> <i class="fa-regular fa-trash-can action-delete"></i></td></tr>
+                        <tr class="row-warning"><td>Dầu ăn</td><td>lít</td><td class="text-orange"><b>12</b></td><td>20</td><td>45.000đ</td><td>Công ty A</td><td><i class="fa-regular fa-pen-to-square action-edit"></i> <i class="fa-regular fa-trash-can action-delete"></i></td></tr>
+                        <tr><td>Đường</td><td>kg</td><td><b>30</b></td><td>10</td><td>22.000đ</td><td>Công ty D</td><td><i class="fa-regular fa-pen-to-square action-edit"></i> <i class="fa-regular fa-trash-can action-delete"></i></td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="tab-bao-cao" class="tab-content">
+                <div class="content-header flex-header">
+                    <div>
+                        <h1>Báo cáo - Thống kê</h1>
+                        <p>Theo dõi và phân tích đơn hàng</p>
+                    </div>
+                    <button class="btn btn-green-dark"><i class="fa-solid fa-file-export"></i> Xuất báo cáo</button>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="card-icon icon-blue"><i class="fa-solid fa-dollar-sign"></i></div>
+                        <div class="card-info"><small>Tổng doanh thu</small><h2>595.000đ</h2></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="card-icon icon-green"><i class="fa-solid fa-box"></i></div>
+                        <div class="card-info"><small>Tổng đơn hàng</small><h2>4</h2></div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="card-icon icon-pink"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="card-info"><small>Tỷ lệ hoàn thành</small><h2>75%</h2></div>
+                    </div>
+                </div>
+                <div class="filter-row">
+                    <select class="custom-select"><option>Hôm nay</option></select>
+                    <select class="custom-select"><option>Tất cả trạng thái</option></select>
+                </div>
+                <table class="custom-table bg-white m-t-20">
+                    <thead>
+                        <tr><th>Mã ĐH</th><th>Bàn</th><th>Ngày</th><th>Giờ</th><th>Số món</th><th>Tổng tiền</th><th>Thanh toán</th><th>Trạng thái</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>DH001</td><td>Bàn 01</td><td>2026-05-06</td><td>12:30</td><td>3</td><td>320.000đ</td><td>Tiền mặt</td><td><span class="badge badge-success">Hoàn thành</span></td></tr>
+                        <tr><td>DH002</td><td>Bàn 03</td><td>2026-05-06</td><td>13:15</td><td>5</td><td>185.000đ</td><td>Chuyển khoản</td><td><span class="badge badge-success">Hoàn thành</span></td></tr>
+                        <tr><td>DH003</td><td>Bàn 05</td><td>2026-05-06</td><td>14:00</td><td>4</td><td>540.000đ</td><td>Tiền mặt</td><td><span class="badge badge-orange">Đang xử lý</span></td></tr>
+                        <tr><td>DH004</td><td>Bàn 07</td><td>2026-05-06</td><td>14:30</td><td>2</td><td>90.000đ</td><td>Thẻ</td><td><span class="badge badge-success">Hoàn thành</span></td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="tab-nhan-vien" class="tab-content">
+                <div class="content-header flex-header">
+                    <div>
+                        <h1>Quản lý nhân viên</h1>
+                        <p>Danh sách nhân viên</p>
+                    </div>
+                    <button class="btn btn-purple"><i class="fa-solid fa-plus"></i> Thêm nhân viên</button>
+                </div>
+                <div class="search-bar-container">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" placeholder="Tìm kiếm nhân viên...">
+                </div>
+                <table class="custom-table bg-white">
+                    <thead>
+                        <tr><th>Nhân viên</th><th>SĐT</th><th>Vai trò</th><th>Lương</th><th>Trạng thái</th><th>Thao tác</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><div class="row-user"><div class="avatar-small bg-purple">NV</div> Nguyễn Văn An</div></td><td>0901000001</td><td>Nhân viên</td><td>8.0000.000đ</td><td><span class="badge badge-success">Active</span></td><td><i class="fa-regular fa-pen-to-square action-edit"></i> <i class="fa-regular fa-trash-can action-delete"></i></td></tr>
+                        <tr><td><div class="row-user"><div class="avatar-small bg-purple">TB</div> Trần Thị Bình</div></td><td>0901000002</td><td>Nhân viên</td><td>7.500.000đ</td><td><span class="badge badge-success">Active</span></td><td><i class="fa-regular fa-pen-to-square action-edit"></i> <i class="fa-regular fa-trash-can action-delete"></i></td></tr>
+                        <tr><td><div class="row-user"><div class="avatar-small bg-orange">VC</div> Phạm Văn Cường</div></td><td>0901000003</td><td>Bếp trưởng</td><td>12.000.000đ</td><td><span class="badge badge-success">Active</span></td><td><i class="fa-regular fa-pen-to-square action-edit"></i> <i class="fa-regular fa-trash-can action-delete"></i></td></tr>
+                        <tr><td><div class="row-user"><div class="avatar-small bg-gray">LD</div> Lê Thị Dung</div></td><td>0901000004</td><td>Nhân viên</td><td>7.000.000đ</td><td><span class="badge badge-disabled">Nghỉ</span></td><td><i class="fa-regular fa-pen-to-square action-edit"></i> <i class="fa-regular fa-trash-can action-delete"></i></td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="tab-ca-lam" class="tab-content">
+                <div class="content-header flex-header">
+                    <div>
+                        <h1>Quản lý ca làm</h1>
+                        <p>Phân công và theo dõi ca làm việc</p>
+                    </div>
+                    <button class="btn btn-purple"><i class="fa-solid fa-plus"></i> Thêm ca làm</button>
+                </div>
+                <div class="shifts-container">
+                    <div class="shift-card">
+                        <div class="shift-card-header"><span class="shift-icon"><i class="fa-regular fa-clock"></i></span> <div><b>Ca sáng</b><br><small>06:00 - 14:00</small></div><div class="shift-actions"><i class="fa-regular fa-pen-to-square action-edit"></i> <i class="fa-regular fa-trash-can action-delete"></i></div></div>
+                        <div class="shift-card-body"><p><i class="fa-regular fa-calendar"></i> 6/5/2026</p><p><i class="fa-solid fa-users"></i> 2 nhân viên</p><div class="shift-tag">Nguyễn Văn An</div><div class="shift-tag">Trần Thị Bình</div></div>
+                    </div>
+                    <div class="shift-card">
+                        <div class="shift-card-header"><span class="shift-icon"><i class="fa-regular fa-clock"></i></span> <div><b>Ca chiều</b><br><small>14:00 - 22:00</small></div><div class="shift-actions"><i class="fa-regular fa-pen-to-square action-edit"></i> <i class="fa-regular fa-trash-can action-delete"></i></div></div>
+                        <div class="shift-card-body"><p><i class="fa-regular fa-calendar"></i> 6/5/2026</p><p><i class="fa-solid fa-users"></i> 3 nhân viên</p><div class="shift-tag">Phạm Văn Cường</div><div class="shift-tag">Lê Thị Dung</div><div class="shift-tag">Hoàng Văn Em</div></div>
+                    </div>
+                    <div class="shift-card">
+                        <div class="shift-card-header"><span class="shift-icon"><i class="fa-regular fa-clock"></i></span> <div><b>Ca tối</b><br><small>22:00 - 06:00</small></div><div class="shift-actions"><i class="fa-regular fa-pen-to-square action-edit"></i> <i class="fa-regular fa-trash-can action-delete"></i></div></div>
+                        <div class="shift-card-body"><p><i class="fa-regular fa-calendar"></i> 6/5/2026</p><p><i class="fa-solid fa-users"></i> 1 nhân viên</p><div class="shift-tag">Nguyễn Thị Phương</div></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
